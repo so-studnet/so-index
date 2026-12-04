@@ -90,6 +90,15 @@ export const site: SiteContent = {
       icon: "🎧",
     },
     {
+      title: "Deep Think",
+      url: "https://deep-think.vercel.app",
+      description: "短い英語を聞いて、要約・言い換え・選択問題を解く英語学習アプリ（AI 採点付き）。",
+      category: "app",
+      date: "2026-12-04",
+      repo: "https://github.com/so-studnet/deep-think",
+      icon: "💬",
+    },
+    {
       title: "歴検 世界史2級",
       url: "https://history-in-a-week.vercel.app",
       description: "歴史能力検定 世界史2級の直前対策。834問の4択演習、全選択肢に解説つき。",
