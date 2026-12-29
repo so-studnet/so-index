@@ -23,6 +23,8 @@ export type LinkItem = {
   repo?: string;
   /** アイコンにする絵文字や文字（2文字まで）。なければ名前の頭文字 */
   icon?: string;
+  /** アイコンの画像。public/ の下に置いた画像の場所（"/icons/xxx.png" の形）。あれば icon より優先 */
+  iconImage?: string;
 };
 
 export type SocialLink = {
@@ -44,6 +46,7 @@ export type SiteContent = {
   items: LinkItem[];
 };
 
+const ICON_IMAGE_PATTERN = /^\/icons\/[a-z0-9][a-z0-9-]*\.(png|jpg|webp|svg)$/;
 const DATE_PATTERN = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
 
 export function isHttpUrl(value: string): boolean {
@@ -91,6 +94,9 @@ export function validateSite(site: SiteContent): string[] {
 
     if (item.icon !== undefined && (graphemeCount(item.icon.trim()) === 0 || graphemeCount(item.icon) > 2))
       errors.push(`${where} の icon は1〜2文字にしてください: ${item.icon}`);
+
+    if (item.iconImage !== undefined && !ICON_IMAGE_PATTERN.test(item.iconImage))
+      errors.push(`${where} の iconImage は "/icons/名前.png" の形（png・jpg・webp・svg）にしてください: ${item.iconImage}`);
 
     const first = seen.get(item.url);
     if (first !== undefined)

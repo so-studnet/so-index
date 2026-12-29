@@ -77,6 +77,12 @@ describe("validateSite", () => {
     expect(errors.join("\n")).toMatch("repo");
   });
 
+  it("iconImage は /icons/ の下の画像だけ", () => {
+    expect(validateSite(site([item({ iconImage: "/icons/listen-shorts.png" })]))).toEqual([]);
+    for (const bad of ["icons/a.png", "/icons/a.gif", "https://example.com/a.png", "/icons/../a.png", "/icons/A.png"])
+      expect(validateSite(site([item({ iconImage: bad })]))).toEqual([expect.stringContaining("iconImage は")]);
+  });
+
   it("icon は1〜2文字。絵文字の組み合わせは1文字と数える", () => {
     expect(validateSite(site([item({ icon: "⏱️" }), item({ url: "https://example.com/2", icon: "👨‍💻" })]))).toEqual([]);
     expect(validateSite(site([item({ icon: "abc" })]))).toEqual([expect.stringContaining("icon は")]);
