@@ -34,3 +34,8 @@ src/
 scripts/check.sh  コミット前のチェック一式
 docs/             要件・設計・ロードマップ
 ```
+
+## サイトのアイコン
+
+- `src/app/icon.svg`（タブ用）と `src/app/apple-icon.png`（ホーム画面用、180px）。Next.js のファイルの決まりで `<link>` が自動で付く
+- `apple-icon.png` は `icon.svg` から角丸を外して 180px で描いたもの（iPhone が自分で角を丸めるため）。図柄を変えたら作り直す

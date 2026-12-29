@@ -8,6 +8,7 @@
 | M2 | 本当の内容に差し替え（`site.ts` の TODO） | 未 |
 | M3 | Vercel で公開 | 未（main へのマージ後に利用者が設定） |
 | M4 | アイコン画像（`iconImage`。画像は `public/icons/` に置く）。最初は ListenShorts | 完了 |
+| M5 | サイト自体のアイコン（`src/app/icon.svg` と `apple-icon.png`。4つのアプリのマス）。初期の `favicon.ico` は消した | 完了 |
 | 候補 | ほかのアプリのアイコン画像・OGP 画像、独自ドメイン | 未 |
 
 進め方：小さく作って触りながら直す。各段階でテスト・lint・型チェック・ビルドと画面の確認をしてからコミットする。
