@@ -20,15 +20,28 @@ export function LinkCard({ item, variant }: { item: LinkItem; variant: "primary"
           primary ? "min-h-24 p-4 shadow-sm" : "min-h-16 px-4 py-3"
         }`}
       >
-        <span
-          aria-hidden
-          style={{ backgroundColor: iconColor(item.title) }}
-          className={`flex shrink-0 items-center justify-center font-bold text-white ${
-            primary ? "size-14 rounded-2xl text-2xl" : "size-10 rounded-xl text-lg"
-          }`}
-        >
-          {iconText(item)}
-        </span>
+        {item.iconImage ? (
+          // 静的書き出しなので next/image ではなく img。飾りなので alt は空
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={item.iconImage}
+            alt=""
+            aria-hidden
+            width={primary ? 56 : 40}
+            height={primary ? 56 : 40}
+            className={`shrink-0 object-cover ${primary ? "size-14 rounded-2xl" : "size-10 rounded-xl"}`}
+          />
+        ) : (
+          <span
+            aria-hidden
+            style={{ backgroundColor: iconColor(item.title) }}
+            className={`flex shrink-0 items-center justify-center font-bold text-white ${
+              primary ? "size-14 rounded-2xl text-2xl" : "size-10 rounded-xl text-lg"
+            }`}
+          >
+            {iconText(item)}
+          </span>
+        )}
 
         <span className="min-w-0 flex-1">
           <span className={`block truncate font-semibold ${primary ? "text-lg" : "text-base"}`}>

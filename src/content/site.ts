@@ -88,6 +88,7 @@ export const site: SiteContent = {
       date: "2026-11-22",
       repo: "https://github.com/so-studnet/listen-shorts",
       icon: "🎧",
+      iconImage: "/icons/listen-shorts.png",
     },
     {
       title: "Deep Think",

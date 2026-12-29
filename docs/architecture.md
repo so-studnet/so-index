@@ -13,7 +13,7 @@
 `src/content/site.ts` の `site`（型は `src/lib/domain/links.ts` の `SiteContent`）。
 
 - `profile`：`name`, `tagline?`, `bio?: string[]`, `socials?: { label, url }[]`
-- `items`：`title`, `url`, `category: "app" | "blog" | "portfolio"`, `description?`, `date?: "YYYY-MM" | "YYYY-MM-DD"`（並び順だけに使い、画面には出さない）, `repo?`, `icon?`（1〜2文字の絵文字など）
+- `items`：`title`, `url`, `category: "app" | "blog" | "portfolio"`, `description?`, `date?: "YYYY-MM" | "YYYY-MM-DD"`（並び順だけに使い、画面には出さない）, `repo?`, `icon?`（1〜2文字の絵文字など）, `iconImage?`（`public/icons/` に置いた画像の場所。`"/icons/名前.png"` の形。あれば `icon` より優先）
 
 カテゴリの表示名・説明・順番は `CATEGORIES`（`src/lib/domain/links.ts`）で決める。カテゴリを増やすときはここに足す。
 
