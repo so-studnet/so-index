@@ -62,6 +62,8 @@ export const site: SiteContent = {
       category: "app",
       date: "2026-11-09",
       repo: "https://github.com/so-studnet/trivia-battle-v2",
+      icon: "❓",
+      iconImage: "/icons/trivia-battle-v2.png",
     },
     {
       title: "toeic words",
